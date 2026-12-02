@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
     "@astrojs/markdown-remark": "7.3.10",
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
