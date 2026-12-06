@@ -175,7 +175,7 @@ async fn execute(options: &Options, image: &str, fixture: &str) -> Result<()> {
 #[tokio::main]
 async fn main() -> Result<()> {
     let options = Options::parse();
-    rustls::crypto::ring::default_provider().install_default().ok();
+    tlb::install_crypto_provider();
     std::env::set_current_dir(env!("CARGO_MANIFEST_DIR"))?;
     let tag = format!("e2e-{:016x}", rand::random::<u64>());
     let image = format!("tlb:{tag}");
