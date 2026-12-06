@@ -18,6 +18,16 @@ pub mod netbird_ingress;
 pub mod simpleevent;
 pub mod state;
 
+/// Install the process-wide rustls crypto provider used by the HTTP clients.
+///
+/// Idempotent: a provider installed earlier is kept. rustls deprecated its ring
+/// provider for lacking post-quantum key exchange; tlb stays on ring to avoid the
+/// aws-lc-rs build dependency.
+pub fn install_crypto_provider() {
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 pub const FOR_TUNNEL_CLASS_LABEL: &str = "controller.tlb.io/for-tunnel-class";
 pub const FOR_SERVICE_LABEL: &str = "controller.tlb.io/for-service";
 pub const PROVIDER_LABEL: &str = "controller.tlb.io/provider";

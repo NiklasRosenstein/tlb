@@ -121,7 +121,7 @@ struct DnsApi {
 }
 impl DnsApi {
     fn new(target: &DnsTarget) -> Result<Self> {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_crypto_provider();
         let mut headers = HeaderMap::new();
         let mut token = HeaderValue::from_str(&format!("Token {}", target.token))
             .map_err(|_| failure("InvalidConfiguration", "invalid DNS API token"))?;

@@ -87,7 +87,7 @@ struct CloudflareApi {
 
 impl CloudflareApi {
     fn new(token: &str, account: &str) -> Result<Self> {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::install_crypto_provider();
         let mut headers = HeaderMap::new();
         let mut authorization = HeaderValue::from_str(&format!("Bearer {token}"))
             .map_err(|_| Error::ConfigError("invalid Cloudflare API token header".into()))?;

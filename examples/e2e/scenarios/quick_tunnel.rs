@@ -249,7 +249,7 @@ mod tests {
 
     #[tokio::test]
     async fn public_probe_requires_success_and_exact_marker() {
-        rustls::crypto::ring::default_provider().install_default().ok();
+        tlb::install_crypto_provider();
         for (status, body, success) in [
             (200, "expected", true),
             (200, "wrong", false),
