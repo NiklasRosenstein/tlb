@@ -1,6 +1,6 @@
 [tools]
 rust = { version = "1.100.1", components = "rustfmt,clippy" }
-deno = "2.9.8"
+deno = "2.9.9"
 
 # Type checking
 
